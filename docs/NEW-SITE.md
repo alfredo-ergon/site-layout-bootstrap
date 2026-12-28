@@ -19,6 +19,9 @@ guessed: if the client has not confirmed it, it stays `null` or a
 - [ ] `src/data/site.ts` → `enquiryRoutes`: this client's enquiry types,
       `general` first. Every CTA deep-links to `/contact?enquiry=<id>`.
 
+- [ ] `npm run skills:update` (dry run). If upstream has moved since the
+      lock, read what changed and apply it now, before the site depends on it.
+
 ## 2. Identity (before any page design)
 
 - [ ] Run the `brand-identity` skill. It researches the subject, writes

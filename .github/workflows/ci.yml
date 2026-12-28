@@ -25,6 +25,8 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      # The vendored skills are the reviewed text: hashes, licence, policy scan.
+      - run: npm run skills:verify
       # Fails once the identity is "defined" and it collides with a past site.
       - run: npm run identity
       - run: npm run check

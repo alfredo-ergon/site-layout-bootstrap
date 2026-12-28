@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "identity": "node scripts/check-identity.mjs",
     "test": "playwright test",
-    "verify": "npm run identity && npm run check && npm run lint && npm test"
+    "skills:verify": "node scripts/skills.mjs verify",
+    "skills:update": "node scripts/skills.mjs update",
+    "verify": "npm run skills:verify && npm run identity && npm run check && npm run lint && npm test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

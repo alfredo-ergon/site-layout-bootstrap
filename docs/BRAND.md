@@ -111,7 +111,7 @@ Treatment (colour, crop, grain or none), ratios, what is never shown.
 ### Motion
 
 What moves, how, and what never moves. Curves and durations come from the
-`animate` skill. Reduced motion keeps opacity and colour, drops movement.
+`emil-design-eng` skill. Reduced motion keeps opacity and colour, drops movement.
 
 ### Signature device
 

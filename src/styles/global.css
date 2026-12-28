@@ -48,7 +48,7 @@
   /* IDENTITY:END --------------------------------------------------------- */
 
   /* --- Motion ------------------------------------------------------------
-     Curves from the `animate` skill. Never invent one. Durations are part of
+     Curves from the `emil-design-eng` skill. Never invent one. Durations are part of
      the motion signature and may be retuned per identity.                   */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);

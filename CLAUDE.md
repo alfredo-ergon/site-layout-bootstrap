@@ -68,6 +68,26 @@ Turnstile.
 - When the client makes a call someone might later "fix", record it in a
   comment at the place it would be undone, with the date.
 
+## Vendored skills (emilkowalski/skills)
+Fourteen design and motion skills are committed under `.claude/skills/`,
+pinned and hash-locked in `skills.lock.json`. They are craft guidance, not
+identity: two sites built with the same skills must still look like two
+different clients. Where one of them disagrees with this file, this file wins:
+- No React. `pick-ui-library`, `gestures` and most of `choreograph`'s recipes
+  assume it. Port the idea to CSS, the platform or GSAP; do not add the library.
+- `prototype` wants "realistic content". Here that means `TodoNote`
+  placeholders, never invented names, numbers, partners or quotes, and the
+  `/prototypes/` route is deleted before merge.
+- Every animation has a reduced-motion path. An idle loop (`choreograph`'s
+  attention loops) stops within five seconds or has a pause control
+  (WCAG 2.2.2).
+- `fix-layout-shift` asks before installing anything; its `out/` and
+  `auth.json` are gitignored. `mobile-native`'s LAN dev server only on a
+  trusted network.
+- `learn-taste` writes design rules into `docs/BRAND.md`, not a new DESIGN.md.
+- Never edit a vendored file. `npm run skills:verify` fails on any change; an
+  upstream update goes through `npm run skills:update`.
+
 ## Before you touch...
 Read the matching section of docs/LESSONS.md first. It is the record of
 every mistake already paid for: image crops, video autoplay, Cloudflare

@@ -45,24 +45,42 @@ npm run identity   # contrast + distance from past sites
 npm run check      # astro check (types + templates)
 npm run lint       # eslint
 npm test           # Playwright, 5 viewports; always builds fresh on :4325
+npm run skills:verify  # vendored skills unchanged and clean
 npm run verify     # all of the above, in order
 ```
 
 `npm test` never attaches to a running server: a screenshot harness that
 silently tests a stale build reports green when it should not.
 
-## External skills
+## Vendored skills
 
-The animation skills used on past builds come from
-[emilkowalski/skills](https://github.com/emilkowalski/skills) and are not
-vendored here. Install them into a new project with the `skills` CLI:
+Fourteen skills from [emilkowalski/skills](https://github.com/emilkowalski/skills)
+(MIT, `licenses/emilkowalski-skills.txt`) are committed in `.claude/skills/`,
+so every site made from this template has them from the first session.
+`animate-expo`, `ask-sonner` and `write-swift` are left out: React Native,
+React and Swift have no place on these sites.
+
+They are pinned to one upstream commit and checked on every CI run:
 
 ```bash
-npx skills add emilkowalski/skills
+npm run skills:verify   # hashes, licence, policy scan
+npm run skills:update   # dry run: what upstream changed, and what the scan says
+npm run skills:update -- --apply            # take it, if the scan is clean
+npm run skills:update -- --ref <sha> --apply  # take a specific commit
 ```
 
-The motion tokens in `global.css` (`--ease-out`, `--duration-*`) come from its
-`animate` skill.
+`skills.lock.json` records the commit, the SHA-256 of every file, the licence
+hash, the external domains the skills may link to, and each scanner hit a
+person reviewed and let through, with the reason. The scan fails on
+non-markdown files, frontmatter that grants tools or hooks, hidden Unicode,
+HTML comments, remote scripts piped to a shell, global installs, deletes
+outside the project, reads of user-level config, injection phrasing and
+encoded blobs. A licence change or a new domain stops an update until someone
+looks. The scan catches the obvious, not bad advice: read the diff too.
+
+Where a skill clashes with the house rules (React, invented copy, endless
+loops), `CLAUDE.md` says which wins. The motion tokens in `global.css`
+(`--ease-out`, `--duration-*`) come from `emil-design-eng`.
 
 ## Keeping the bootstrap alive
 

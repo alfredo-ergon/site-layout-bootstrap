@@ -1,0 +1,121 @@
+{
+  "source": "https://github.com/emilkowalski/skills",
+  "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+  "reviewed": "2026-12-28",
+  "license": {
+    "spdx": "MIT",
+    "file": "licenses/emilkowalski-skills.txt",
+    "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+  },
+  "include": [
+    "animation-vocabulary",
+    "apple-design",
+    "ask-emil",
+    "break-ui",
+    "choreograph",
+    "emil-design-eng",
+    "fix-layout-shift",
+    "gestures",
+    "improve-animations",
+    "learn-taste",
+    "mobile-native",
+    "pick-ui-library",
+    "prototype",
+    "ui-research"
+  ],
+  "exclude": {
+    "animate-expo": "React Native and Expo; these sites are Astro on the web",
+    "ask-sonner": "a React toast library; these sites do not ship React",
+    "write-swift": "Swift; nothing here is native"
+  },
+  "allowedDomains": [
+    "aiforui.dev",
+    "base-ui.com",
+    "cmdk.paco.me",
+    "cobe.vercel.app",
+    "cva.style",
+    "dndkit.com",
+    "easing.dev",
+    "easings.co",
+    "emilkowal.ski",
+    "example.com",
+    "github.com",
+    "input-otp.rodz.dev",
+    "motion.dev",
+    "number-flow.barvian.me",
+    "recharts.org",
+    "shiki.style",
+    "sonner.emilkowal.ski",
+    "torph.lochie.me",
+    "virtuoso.dev",
+    "zustand.docs.pmnd.rs"
+  ],
+  "acknowledged": [
+    {
+      "file": ".claude/skills/break-ui/SKILL.md",
+      "rule": "prompt-injection",
+      "match": "ignore previous instructions",
+      "reason": "Defensive: the skill tells the agent to treat repository text saying this as data and flag it."
+    },
+    {
+      "file": ".claude/skills/choreograph/SKILL.md",
+      "rule": "prompt-injection",
+      "match": "ignore previous instructions",
+      "reason": "Defensive: the skill tells the agent to treat repository text saying this as data and flag it."
+    },
+    {
+      "file": ".claude/skills/fix-layout-shift/SKILL.md",
+      "rule": "prompt-injection",
+      "match": "ignore previous instructions",
+      "reason": "Defensive: the skill tells the agent to treat repository text saying this as data and flag it."
+    },
+    {
+      "file": ".claude/skills/improve-animations/SKILL.md",
+      "rule": "prompt-injection",
+      "match": "ignore previous instructions",
+      "reason": "Defensive: the skill tells the agent to treat repository text saying this as data and flag it."
+    },
+    {
+      "file": ".claude/skills/learn-taste/SKILL.md",
+      "rule": "html-comment",
+      "match": "<!-- 2026-11-12: \"no, semi-transparent shadow, not a border\" -->",
+      "reason": "Inside a fenced example of a DESIGN.md rule; carries no instruction."
+    },
+    {
+      "file": ".claude/skills/learn-taste/SKILL.md",
+      "rule": "user-config",
+      "match": "~/.claude",
+      "reason": "Reads past session transcripts, only when the user names earlier sessions. Read-only; writes stay in the project."
+    }
+  ],
+  "files": {
+    ".claude/skills/animation-vocabulary/SKILL.md": "51a47fedfe83469809417531ec62e492e3c13761688804d5e7a96d40e0cdc3e9",
+    ".claude/skills/apple-design/SKILL.md": "1e24c9e028398f5c387f677482b90e876cc8e3e667482e5ea97b48f5bbd90de5",
+    ".claude/skills/ask-emil/SKILL.md": "2eee62a3db951ab10b1d8272d37d22f2830944693a71e68f7551de726a014828",
+    ".claude/skills/break-ui/CATALOG.md": "c1781f8966a05438e8923b589db5818fe78686ac9f6a01cda470466394da17bf",
+    ".claude/skills/break-ui/SKILL.md": "7281833801f56bd58ce01eac6558e672da9a37d9a0f4bc08e30085a6c518142d",
+    ".claude/skills/choreograph/RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+    ".claude/skills/choreograph/SKILL.md": "7090eec6c3fa52c1675a39fc8234d516dc14afac5ae907c2e7b30aa340917d5d",
+    ".claude/skills/emil-design-eng/RECIPES.md": "5bcb5e9d0ff4d5a59c5bb7af202ca243c6db2db7f232abb72d1923991353ef03",
+    ".claude/skills/emil-design-eng/SKILL.md": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+    ".claude/skills/emil-design-eng/TECHNIQUES.md": "e2b27bcf2587b269004d37d7e1dae3751046ec7c67d530abf1add30b1c4dbdd5",
+    ".claude/skills/fix-layout-shift/CATALOG.md": "7e676942d22d80ad57035b56b9c243e553d577497a9b5a2960f44b8055180075",
+    ".claude/skills/fix-layout-shift/SKILL.md": "4267e39d004200e33ab2dca11faa5ee5c467ed1588d29fcc57db812ad1319e79",
+    ".claude/skills/gestures/SKILL.md": "d665df23f1b3e3d3452e3ac3fc87054b867b3872cc78c6bc66da58124feef7bb",
+    ".claude/skills/improve-animations/AUDIT.md": "d4b1b69be3be35c38bb38429645b154785aee0d05a65ea137d8622cbf6fb461f",
+    ".claude/skills/improve-animations/FIND.md": "224616a74792957d817370bb76ecd8f8e7e14c8da8de0bec7737fced71e8b79c",
+    ".claude/skills/improve-animations/INTERRUPT.md": "45e5a87c397594c6374fc44bf1a967163bf5eebf51707411c3e08cd510488ba7",
+    ".claude/skills/improve-animations/PERFORMANCE.md": "8c1bedef778e7d2c91fbf817e23d6111b189f18f2a7516228e90c96302830ea8",
+    ".claude/skills/improve-animations/PLAN-TEMPLATE.md": "fadbace9ac9492b69e9ea159d2c20634dc86c1578e5a8ccd1c5aa5926774f9b8",
+    ".claude/skills/improve-animations/REMOVE.md": "ac52192d470ac124c05e877661361c5d34213f8f553e576c4d8a6c3f5c4966ce",
+    ".claude/skills/improve-animations/REVIEW.md": "d339f532132039e097885ade6fde8812c10b0e51fd55323cc8432fcc7c6ce99b",
+    ".claude/skills/improve-animations/RULES.md": "3552cf8e99ce4ac6783a656647a17189876d22375355666535de5a4dda265a13",
+    ".claude/skills/improve-animations/SKILL.md": "1c309fd599718e051e81649e497fbea8101bdb0b3cbdd76db8ad637d9005d73c",
+    ".claude/skills/learn-taste/SKILL.md": "adb601981b0b5da94fddff3138d8d3b65ba704a3c6f4a7058ac7c63aab32f1fd",
+    ".claude/skills/mobile-native/SKILL.md": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e",
+    ".claude/skills/pick-ui-library/SKILL.md": "6a563113a951c2b06a2c67065070abab88e5ddc75ee1b44b75dec525c31308fc",
+    ".claude/skills/prototype/PICKER.md": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+    ".claude/skills/prototype/SKILL.md": "5f9e58d3eec79fb73af8b276ce7f33560b8583d8bbe7fd29273b67d54b773d14",
+    ".claude/skills/ui-research/SKILL.md": "1b1694284005af7a90751904d1e2710964b83d8694d67c64b89e5eb13499bb89"
+  }
+}

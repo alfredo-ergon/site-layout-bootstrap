@@ -31,3 +31,7 @@ __pycache__/
 docs/originals/
 docs/*.zip
 docs/**/__MACOSX/
+
+# Written by the fix-layout-shift skill: recordings, and a live login session.
+out/
+auth.json

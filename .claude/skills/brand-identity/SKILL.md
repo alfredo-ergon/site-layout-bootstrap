@@ -74,7 +74,7 @@ put it on a rule or dot and keep the text in a text token.
 
 # Motion
 
-Pick a motion signature that fits the character, from the `animate` skill's
+Pick a motion signature that fits the character, from the `emil-design-eng` skill's
 curves and durations. Reduced motion keeps opacity and colour, drops
 movement, and zeroes delays. Scroll-linked effects use CSS
 `animation-timeline` with `@supports`, not scroll listeners. Read
