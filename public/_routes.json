@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/fonts/*",
+    "/images/*",
+    "/video/*",
+    "/downloads/*",
+    "/favicon.svg",
+    "/og-default.png",
+    "/robots.txt"
+  ]
+}

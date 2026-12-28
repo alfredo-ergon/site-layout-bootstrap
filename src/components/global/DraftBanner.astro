@@ -1,0 +1,34 @@
+---
+/**
+ * Renders on every page while site.identityStatus is "starter".
+ *
+ * The starter look is a wireframe, not a design. This banner makes that
+ * impossible to miss in a screenshot, a client review or a preview link, so
+ * nobody mistakes the scaffold for the finished site, and nobody ships it.
+ * It disappears the moment the identity is marked "defined".
+ */
+---
+
+<aside class="draft" aria-label="Draft notice">
+  <p>
+    <strong>Draft.</strong> Starter layout with no visual identity yet. Define it in
+    <code>docs/BRAND.md</code> before designing pages.
+  </p>
+</aside>
+
+<style>
+  .draft {
+    position: relative;
+    z-index: 55;
+    padding: 0.625rem var(--gutter);
+    background: repeating-linear-gradient(-45deg, #fff4c4 0 14px, #ffeaa0 14px 28px);
+    color: #1c1c1c;
+    font-size: var(--text-small);
+    border-bottom: 1px solid #c9a227;
+  }
+
+  .draft code {
+    font-family: var(--font-mono);
+    font-size: 0.95em;
+  }
+</style>

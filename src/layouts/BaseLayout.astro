@@ -1,0 +1,129 @@
+---
+import "../styles/global.css";
+import SiteHeader from "../components/global/SiteHeader.astro";
+import SiteFooter from "../components/global/SiteFooter.astro";
+import DraftBanner from "../components/global/DraftBanner.astro";
+import { site } from "../data/site";
+
+interface Props {
+  /** The whole document title. Decide per site whether to suffix the name. */
+  title: string;
+  description?: string;
+  /** Per-page share image under public/, overriding site.ogImage. */
+  ogImage?: string | null;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage = site.ogImage,
+  ogImageAlt = site.ogImageAlt,
+}: Props = Astro.props;
+
+/* Canonical and og:url come from the production origin, never from the
+   request, so a preview deployment on *.pages.dev still advertises production
+   and can never be indexed in its place. */
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImageUrl = ogImage ? new URL(ogImage, site.url).href : null;
+
+/* JSON-LD carries only what is verified. sameAs, awards, founding dates and
+   the like are added when they are confirmed, never guessed: a fabricated
+   knowledge-graph entry is a real-world error. */
+const entityLd = {
+  "@context": "https://schema.org",
+  "@type": site.entityType,
+  name: site.name,
+  url: site.url,
+};
+---
+
+<!doctype html>
+<html lang={site.locale} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={site.themeColor} />
+    {/* ?v= is load-bearing. Browsers hold a favicon far past any
+        Cache-Control; bump this whenever the icon is redrawn or visitors keep
+        seeing the old one. */}
+    <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.ogLocale} />
+    {
+      ogImageUrl && (
+        <>
+          <meta property="og:image" content={ogImageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={ogImageAlt} />
+          <meta name="twitter:image" content={ogImageUrl} />
+        </>
+      )
+    }
+    <meta name="twitter:card" content={ogImageUrl ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {/* Preload the above-the-fold font file here once the identity has one:
+        <link rel="preload" href="/fonts/family-latin-var.woff2" as="font"
+              type="font/woff2" crossorigin /> */}
+
+    {/* Runs before paint so [data-reveal] content is never stranded at
+        opacity 0 when JavaScript is unavailable. */}
+    <script is:inline>
+      document.documentElement.classList.remove("no-js");
+    </script>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(entityLd)} />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {site.identityStatus === "starter" && <DraftBanner />}
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      import { initReveal } from "../scripts/reveal";
+      import { initNav } from "../scripts/nav";
+      initReveal();
+      initNav();
+    </script>
+
+    <style>
+      .skip-link {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        padding: 1rem 1.5rem;
+        background-color: var(--color-text);
+        color: var(--color-ground);
+        transform: translateY(-110%);
+        transition: transform var(--duration-ui) var(--ease-out);
+      }
+
+      .skip-link:focus-visible {
+        transform: none;
+      }
+
+      /* <main> is programmatically focusable so the skip link really moves
+         focus, but it must never show a ring on a mouse click. */
+      main:focus {
+        outline: none;
+      }
+    </style>
+  </body>
+</html>

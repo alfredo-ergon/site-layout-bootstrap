@@ -1,0 +1,43 @@
+---
+/**
+ * Marks copy that is NOT verified.
+ *
+ * Nothing about a client may be invented (CLAUDE.md, skill content-accuracy),
+ * so unverified copy renders as a visible, deliberate reservation instead of
+ * plausible filler. Every instance should be a row in docs/CONTENT-REQUEST.md.
+ * A test can hold a page free of these once its content is complete.
+ */
+interface Props {
+  /** What the client needs to supply, e.g. "Short bio, ~80 words". */
+  need: string;
+  class?: string;
+}
+const { need, class: className = "" } = Astro.props;
+---
+
+<p class={`todo ${className}`} data-todo>
+  <span class="todo__tag">Content needed</span>
+  <span>{need}</span>
+</p>
+
+<style>
+  .todo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--color-text);
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  /* Text tokens only: this is small text and needs 4.5:1. Any accent colour
+     belongs on the border, which is a graphic and only needs 3:1. */
+  .todo__tag {
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

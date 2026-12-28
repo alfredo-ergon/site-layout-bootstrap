@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          # Read from .nvmrc so CI, local dev and the Cloudflare Pages build
+          # image cannot drift apart.
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Playwright needs a real browser binary; without this a clean runner
+      # fails with "Executable does not exist".
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Fails once the identity is "defined" and it collides with a past site.
+      - run: npm run identity
+      - run: npm run check
+      - run: npm run lint
+      # playwright.config.ts builds and serves the site itself via webServer.
+      - run: npm test
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+
+/* Without this file Cloudflare Pages serves index.html with a 200 for every
+   unmatched URL: a soft 404 that search engines read as a duplicate of the
+   homepage. A built 404.html makes Pages return a real 404 status. */
+---
+
+<BaseLayout title="Page not found" description={`That page does not exist on ${site.name}.`}>
+  <section class="u-container nf">
+    <h1>Page not found</h1>
+    <p>That page does not exist, or it has moved.</p>
+    <p><a href="/" class="nf__link">Back to the homepage</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    min-height: 60svh;
+    padding-block: var(--section-y);
+  }
+
+  .nf h1 {
+    font-size: var(--text-hero);
+  }
+
+  .nf__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

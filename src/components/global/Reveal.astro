@@ -1,0 +1,12 @@
+---
+interface Props {
+  /** Stagger position. Each step adds 50ms (the animate skill's 30-80ms band). */
+  index?: number;
+  class?: string;
+}
+const { index = 0, class: className = "" }: Props = Astro.props;
+---
+
+<div data-reveal class={className} style={`--reveal-index:${index}`}>
+  <slot />
+</div>

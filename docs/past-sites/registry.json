@@ -1,0 +1,33 @@
+{
+  "$comment": "Visual signatures of sites already built from this bootstrap. scripts/check-identity.mjs compares the current site against every entry. Add a site here when it launches (skill: brand-identity, 'After launch').",
+  "sites": [
+    {
+      "name": "Rui Botelho",
+      "url": "https://ruibotelho.com",
+      "launched": "2026-09",
+      "roles": {
+        "ground": "#050505",
+        "surface": "#0b0b0a",
+        "text": "#f2f0ea",
+        "accent": "#d00020"
+      },
+      "otherColours": ["#93928e", "#7e7d79", "#4c6fff"],
+      "fonts": {
+        "display": "Archivo",
+        "text": "Archivo"
+      },
+      "signatures": [
+        "Near-black ground, warm off-white text, one saturated red accent used sparingly",
+        "Condensed, uppercase, ultra-heavy display type (Archivo pulled to wdth 62 / wght 900) with tight negative tracking",
+        "Monospace uppercase micro-labels with wide tracking, and numbered section eyebrows (01, 02, 03)",
+        "SVG film-grain overlay across the whole page",
+        "Full-bleed photographic 'chapter plate' page headers: title riding the bottom edge, gradient scrim, scroll-driven parallax zoom",
+        "Cinematic monochrome sports photography as the dominant imagery",
+        "Monochrome off-white logo silhouettes in a partner rail",
+        "Premium vertical accordion for services, with reviews nested inside the panel",
+        "Registration-mark corners on image placeholders",
+        "Dark-only colour scheme"
+      ]
+    }
+  ]
+}

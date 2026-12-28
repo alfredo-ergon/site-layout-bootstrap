@@ -1,0 +1,142 @@
+---
+/**
+ * Starter homepage. It exercises the shared pieces (reveal, asset slot,
+ * content reservation, contact deep link) so the test suite has something
+ * real to hold, and it tells whoever opens the preview what comes next.
+ *
+ * Replace it entirely once the identity is defined. Do not restyle it into
+ * the new site: the new homepage is designed from docs/BRAND.md, not from
+ * this layout.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Reveal from "../components/global/Reveal.astro";
+import AssetSlot from "../components/global/AssetSlot.astro";
+import TodoNote from "../components/global/TodoNote.astro";
+import { site } from "../data/site";
+
+const steps = [
+  { title: "Kick off", body: "Fill in CLAUDE.md, site.ts and astro.config.mjs. See docs/NEW-SITE.md." },
+  { title: "Find the identity", body: "Research the client, write docs/BRAND.md, compare against past sites, get it approved." },
+  { title: "Collect the content", body: "List every claim and asset in docs/CONTENT-REQUEST.md. Nothing is invented." },
+  { title: "Build and verify", body: "Design pages from the brief, then npm run verify: identity, types, lint, Playwright." },
+];
+---
+
+<BaseLayout title={site.name}>
+  <section class="u-container hero">
+    <Reveal>
+      <h1 class="hero__title">{site.name}</h1>
+    </Reveal>
+    <Reveal index={1}>
+      <p class="hero__lead u-measure">{site.description}</p>
+    </Reveal>
+    <Reveal index={2}>
+      <p><a class="hero__cta" href="/contact?enquiry=project">Start a project</a></p>
+    </Reveal>
+  </section>
+
+  <section class="u-container band" aria-labelledby="next-heading">
+    <h2 id="next-heading" class="band__title">What happens next</h2>
+    <ol class="steps">
+      {
+        steps.map((step, i) => (
+          <li>
+            <Reveal index={i}>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </Reveal>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="u-container band band--split" aria-labelledby="about-heading">
+    <AssetSlot label="Lead photograph, ratio decided by the identity" ratio="4/3" />
+    <div class="band__copy">
+      <h2 id="about-heading" class="band__title">About</h2>
+      <TodoNote need="Short introduction in the client's own words, about 80 words." />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: var(--section-y);
+  }
+
+  .hero__title {
+    font-size: var(--text-hero);
+  }
+
+  .hero__lead {
+    font-size: var(--text-lead);
+    color: var(--color-text-muted);
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 1.5rem;
+    border-radius: var(--radius);
+    background-color: var(--color-text);
+    color: var(--color-ground);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .band {
+    padding-block: calc(var(--section-y) / 2);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .band__title {
+    font-size: var(--text-display-md);
+    margin-bottom: 1.5rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .steps h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .steps p {
+    color: var(--color-text-muted);
+  }
+
+  .band--split {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .band--split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+</style>

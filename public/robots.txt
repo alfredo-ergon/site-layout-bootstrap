@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemap: https://example.com/sitemap-index.xml
+# Uncomment once @astrojs/sitemap is added. Pointing at a sitemap that does
+# not exist is worse than having none.

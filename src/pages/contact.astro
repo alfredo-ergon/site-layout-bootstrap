@@ -1,0 +1,320 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { defaultEnquiry, enquiryRoutes, site } from "../data/site";
+
+/**
+ * Live only once `turnstileSiteKey` is set in data/site.ts. Until then the
+ * page is a labelled design preview with the submit disabled: a form that
+ * accepts a message it cannot deliver is worse than one that admits it is
+ * not connected.
+ */
+const turnstileSiteKey = site.turnstileSiteKey;
+const live = Boolean(turnstileSiteKey);
+---
+
+<BaseLayout title="Contact" description={`Contact ${site.name}.`}>
+  <div class="u-container contact">
+    <h1 class="contact__title">Contact</h1>
+
+    <div class="contact__grid">
+      {/* No action attribute: the submit is handled in JS so the Turnstile
+          token goes with the message and the outcome is announced in place.
+          `novalidate` lets that handler run; it calls reportValidity() itself. */}
+      <form id="enquiry-form" class="contact__form" novalidate aria-describedby="contact-status" data-contact-form>
+        <fieldset class="contact__fieldset">
+          <legend class="contact__legend">What is this about?</legend>
+          <div class="contact__routes">
+            {
+              enquiryRoutes.map((route, i) => (
+                <div class="contact__route">
+                  <input
+                    type="radio"
+                    name="enquiry"
+                    id={`enquiry-${route.id}`}
+                    value={route.id}
+                    checked={i === 0}
+                    data-subject={route.subject}
+                  />
+                  <label for={`enquiry-${route.id}`}>{route.label}</label>
+                </div>
+              ))
+            }
+          </div>
+
+          {/* One mailbox takes everything, so the type rides in the subject
+              line. Showing it tells the sender their choice does something.
+              Not a live region: the radio announces its own state. */}
+          <p class="contact__subject">
+            <span class="contact__key">Subject</span>
+            <span data-subject-preview>{defaultEnquiry.subject}</span>
+          </p>
+        </fieldset>
+
+        <div class="contact__field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" maxlength="120" required />
+        </div>
+
+        <div class="contact__field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required />
+        </div>
+
+        <div class="contact__field">
+          <label for="organisation">Organisation <span class="contact__optional">(optional)</span></label>
+          <input type="text" id="organisation" name="organisation" autocomplete="organization" maxlength="160" />
+        </div>
+
+        <div class="contact__field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+        </div>
+
+        {
+          live && (
+            <div
+              class="contact__challenge cf-turnstile"
+              data-sitekey={turnstileSiteKey}
+              data-action="contact"
+            />
+          )
+        }
+
+        <button type="submit" class="contact__submit" data-contact-submit disabled={!live}>
+          Send enquiry
+        </button>
+
+        {/* BELOW the button, not above: after pressing Send the eye is on the
+            button, and an outcome rendered above it goes unread, which looks
+            exactly like a form that did nothing. role="status" so a screen
+            reader hears the outcome without focus moving. */}
+        <p id="contact-status" class="contact__status" role="status" data-status>
+          <span class="contact__dot" aria-hidden="true"></span>
+          <span data-status-text>
+            {live ? "Your message goes straight to our inbox." : "Not connected yet: this form is a design preview."}
+          </span>
+        </p>
+      </form>
+
+      <aside class="contact__aside" aria-labelledby="contact-direct">
+        <h2 id="contact-direct" class="contact__key">Direct</h2>
+        {
+          site.email ? (
+            <p class="contact__direct"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          ) : (
+            <p class="contact__direct contact__pending">Email address to confirm</p>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding-block: var(--section-y);
+  }
+
+  .contact__title {
+    font-size: var(--text-hero);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .contact__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 900px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+  }
+
+  .contact__form {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .contact__fieldset {
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .contact__legend,
+  .contact__key {
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .contact__routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  /* The native radio is visually replaced but stays in the DOM, so it keeps
+     its role, keyboard behaviour and focus. */
+  .contact__route input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact__route label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .contact__route input:checked + label {
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-ground);
+  }
+
+  .contact__route input:focus-visible + label {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+
+  .contact__subject {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+
+  .contact__field {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact__field label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+  }
+
+  .contact__optional {
+    color: var(--color-text-muted);
+    font-weight: 400;
+  }
+
+  .contact__field input,
+  .contact__field textarea {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .contact__field textarea {
+    resize: vertical;
+  }
+
+  .contact__challenge {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact__submit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 1.75rem;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--color-text);
+    color: var(--color-ground);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .contact__submit:disabled {
+    background-color: transparent;
+    color: var(--color-text-muted);
+    box-shadow: inset 0 0 0 1px var(--color-rule-strong);
+    cursor: not-allowed;
+  }
+
+  /* Quiet at rest. Once the form has been used it becomes a panel: the reply
+     to a deliberate action must be impossible to miss. Text stays a text
+     token; the state colour lives on the rule and the dot, which are graphics
+     (3:1), so an accent that fails 4.5:1 as text is still usable here. */
+  .contact__status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .contact__dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background-color: var(--color-rule-strong);
+  }
+
+  .contact__status:is([data-state="sending"], [data-state="sent"], [data-state="error"]) {
+    padding: 0.875rem 1rem;
+    border-left: 3px solid var(--color-text-muted);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .contact__status[data-state="sent"] {
+    border-left-color: #1f7a45;
+  }
+
+  .contact__status[data-state="sent"] .contact__dot {
+    background-color: #1f7a45;
+  }
+
+  .contact__status[data-state="error"] {
+    border-left-color: #b3261e;
+  }
+
+  .contact__status[data-state="error"] .contact__dot {
+    background-color: #b3261e;
+  }
+
+  .contact__direct {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+  }
+
+  .contact__pending {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>
+
+{
+  live && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+  )
+}
+
+<script>
+  import { initContactForm, initContactSubmit } from "../scripts/contact";
+  initContactForm();
+  initContactSubmit();
+</script>

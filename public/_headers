@@ -1,0 +1,48 @@
+# Cloudflare Pages headers.
+#
+# NEVER define the same path pattern twice. Two `/*` blocks do NOT merge: the
+# last one silently replaces the first. That once dropped the whole security
+# block on a real deployment, masked because Pages sends nosniff and
+# Referrer-Policy by default, so the response still looked plausible.
+# `wrangler pages dev` is more lenient than the edge and applies both, so the
+# emulator will not catch it. To add a header, add it INSIDE this block.
+#
+# `astro preview` does not apply this file at all. Verify against a real
+# deployment:
+#   curl -sI https://<host>/ | grep -iE 'content-security-policy|strict-transport'
+#
+# Applies to static assets, including HTML that functions/_middleware.ts passes
+# through with next(). The Function's own JSON responses do not get these.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=15552000; includeSubDomains
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+
+# HSTS: six months to start. Raise to 31536000 and add `; preload` only once
+# every subdomain that will ever serve a browser is known to be HTTPS-only;
+# preload ships inside browsers and takes months to undo. Check that no
+# subdomain serves plain HTTP before keeping includeSubDomains.
+#
+# 'unsafe-inline' in script-src/style-src: the inline no-js bootstrap, JSON-LD,
+# and Astro's inline style= attributes. Per-build hashes break silently
+# whenever Astro re-minifies, so this is the one deliberate weakening.
+# frame-src: only the privacy-preserving YouTube host and Turnstile.
+# Adding a third party (analytics, maps, fonts CDN) means editing this line,
+# on purpose, and re-verifying on the edge.
+
+# Astro fingerprints /_astro with a content hash, so these can cache forever.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/og-default.png
+  Cache-Control: public, max-age=604800

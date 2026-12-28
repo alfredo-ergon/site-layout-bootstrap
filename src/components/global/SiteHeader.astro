@@ -1,0 +1,202 @@
+---
+/**
+ * Starter header: wordmark, primary nav, and a mobile menu.
+ *
+ * The behaviour (src/scripts/nav.ts) is the reusable part: inert closed
+ * panel, focus into the panel on open and back to the toggle on close,
+ * Escape, scroll lock, and closing when the viewport grows past the
+ * breakpoint. The look is starter-only; restyle it in the identity step.
+ */
+import { navigation } from "../../data/navigation";
+import { site } from "../../data/site";
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+
+<header class="site-header">
+  <a href="/" class="site-header__brand" aria-label={`${site.name}, home`}>{site.name}</a>
+
+  <nav class="site-header__nav" aria-label="Primary">
+    <ul>
+      {
+        navigation.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="site-header__link"
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <button
+    type="button"
+    class="site-header__toggle"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    data-menu-toggle
+  >
+    <span data-menu-toggle-label>Menu</span>
+  </button>
+</header>
+
+<!-- In the DOM at every width but only reachable below the breakpoint;
+     `inert` keeps it out of the tab order and the accessibility tree while
+     closed, without a display:none that would kill the transition. -->
+<div id="site-menu" class="site-menu" data-menu-panel inert>
+  <nav aria-label="Primary mobile">
+    <ul>
+      {
+        navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--header-h);
+    /* Lines the brand and nav up with .u-container content on wide screens. */
+    padding-inline: max(var(--gutter), calc((100% - 80rem) / 2 + var(--gutter)));
+    background-color: var(--color-ground);
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    /* 44px target without inflating the type. */
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+  }
+
+  .site-header__link[aria-current="page"] {
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-header__link:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  @media (min-width: 900px) {
+    .site-header__nav {
+      display: block;
+    }
+
+    .site-header__toggle {
+      display: none;
+    }
+  }
+
+  .site-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: 45;
+    padding: 2rem var(--gutter);
+    background-color: var(--color-ground);
+    /* Transition, not keyframes: a double tap retargets instead of restarting. */
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition:
+      opacity var(--duration-menu) var(--ease-out),
+      transform var(--duration-menu) var(--ease-out),
+      visibility 0s linear var(--duration-menu);
+  }
+
+  .site-menu[data-open] {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .site-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    text-decoration: none;
+  }
+
+  .site-menu a[aria-current="page"] {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 900px) {
+    .site-menu {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-menu {
+      transform: none;
+    }
+  }
+</style>
